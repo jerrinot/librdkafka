@@ -43,6 +43,12 @@ static size_t avail_broker_cnt;
         (test_broker_version >= TEST_BRKVER(4, 0, 0, 0))
 
 
+static rd_bool_t kproxy_skip_acl_admin_subtests(void) {
+        const char *skip = test_getenv("KPROXY_SKIP_ACL_ADMIN", NULL);
+
+        return skip && strcmp(skip, "0");
+}
+
 
 static void do_test_CreateTopics(const char *what,
                                  rd_kafka_t *rk,
@@ -5482,17 +5488,23 @@ static void do_test_apis(rd_kafka_type_t cltype) {
                  */
         }
 
-        /* CreateAcls */
-        do_test_CreateAcls(rk, mainq, 0);
-        do_test_CreateAcls(rk, mainq, 1);
+        if (kproxy_skip_acl_admin_subtests()) {
+                TEST_SAY("KPROXY_SKIP_ACL_ADMIN is set: skipping "
+                         "CreateAcls, DescribeAcls, and DeleteAcls "
+                         "subtests.\n");
+        } else {
+                /* CreateAcls */
+                do_test_CreateAcls(rk, mainq, 0);
+                do_test_CreateAcls(rk, mainq, 1);
 
-        /* DescribeAcls */
-        do_test_DescribeAcls(rk, mainq, 0);
-        do_test_DescribeAcls(rk, mainq, 1);
+                /* DescribeAcls */
+                do_test_DescribeAcls(rk, mainq, 0);
+                do_test_DescribeAcls(rk, mainq, 1);
 
-        /* DeleteAcls */
-        do_test_DeleteAcls(rk, mainq, 0);
-        do_test_DeleteAcls(rk, mainq, 1);
+                /* DeleteAcls */
+                do_test_DeleteAcls(rk, mainq, 0);
+                do_test_DeleteAcls(rk, mainq, 1);
+        }
 
         /* AlterConfigs */
         do_test_AlterConfigs(rk, mainq);
