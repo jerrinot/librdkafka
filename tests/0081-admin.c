@@ -43,8 +43,8 @@ static size_t avail_broker_cnt;
         (test_broker_version >= TEST_BRKVER(4, 0, 0, 0))
 
 
-static rd_bool_t kproxy_skip_acl_admin_subtests(void) {
-        const char *skip = test_getenv("KPROXY_SKIP_ACL_ADMIN", NULL);
+static rd_bool_t klamm_skip_acl_admin_subtests(void) {
+        const char *skip = test_getenv("KLAMM_SKIP_ACL_ADMIN", NULL);
 
         return skip && strcmp(skip, "0");
 }
@@ -5488,8 +5488,8 @@ static void do_test_apis(rd_kafka_type_t cltype) {
                  */
         }
 
-        if (kproxy_skip_acl_admin_subtests()) {
-                TEST_SAY("KPROXY_SKIP_ACL_ADMIN is set: skipping "
+        if (klamm_skip_acl_admin_subtests()) {
+                TEST_SAY("KLAMM_SKIP_ACL_ADMIN is set: skipping "
                          "CreateAcls, DescribeAcls, and DeleteAcls "
                          "subtests.\n");
         } else {
