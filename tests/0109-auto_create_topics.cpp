@@ -63,6 +63,13 @@ static void do_test_consumer(bool allow_auto_create_topics,
         "available\n");
     return;
   }
+  if (test_unauthorized_topic && test_klamm_skip_acl_admin()) {
+    Test::Say(
+        "KLAMM_SKIP_ACL_ADMIN is set: skipping unauthorized topic test "
+        "since kafka-acls.sh depends on ACL Admin APIs the proxy fixture "
+        "does not advertise.\n");
+    return;
+  }
   if (!test_consumer_group_protocol_classic() && allow_auto_create_topics) {
     Test::Say(
         "Skipping test as it would be duplicate "

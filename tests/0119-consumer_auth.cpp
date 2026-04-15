@@ -160,6 +160,13 @@ int main_0119_consumer_auth(int argc, char **argv) {
     return 0;
   }
 
+  if (test_klamm_skip_acl_admin()) {
+    Test::Skip(
+        "KLAMM_SKIP_ACL_ADMIN is set: kafka-acls.sh depends on ACL Admin "
+        "APIs the proxy fixture does not advertise.\n");
+    return 0;
+  }
+
   do_test_fetch_unauth();
 
   return 0;

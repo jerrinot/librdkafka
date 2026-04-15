@@ -4790,6 +4790,18 @@ int test_needs_auth(void) {
 }
 
 /**
+ * @returns true if the Klamm proxy compatibility suite has signalled that
+ *          ACL Admin surface (kafka-acls.sh, CreateAcls/DescribeAcls/
+ *          DeleteAcls) is unavailable for this run and dependent subtests
+ *          must be skipped, else false.
+ */
+int test_klamm_skip_acl_admin(void) {
+        const char *skip = test_getenv("KLAMM_SKIP_ACL_ADMIN", NULL);
+
+        return skip && strcmp(skip, "0") ? 1 : 0;
+}
+
+/**
  * @brief Create a topic-partition list with vararg arguments.
  *
  * @param cnt Number of topic-partitions.

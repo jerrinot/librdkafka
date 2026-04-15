@@ -194,6 +194,8 @@ size_t test_read_file(const char *path, char *dst, size_t dst_size);
 
 int test_needs_auth(void);
 
+int test_klamm_skip_acl_admin(void);
+
 uint64_t test_id_generate(void);
 char *test_str_id_generate(char *dest, size_t dest_size);
 const char *test_str_id_generate_tmp(void);
